@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Mi Canal - Estilo TRIVU</title>
+  <meta name="description" content="Página estilo TRIVU con reproductor en vivo 24/7" />
+  <style>
+    :root{
+      --green:#07b067;
+      --dark:#061618;
+      --muted:#7b7b7b;
+      --card-radius:12px;
+      --max-width:1200px;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Inter,system-ui,Segoe UI,Roboto,Arial;background:#fff;color:#0b2b2b;}
+    a{color:inherit}
+    /* Top mini bar */
+    .mini-bar{background:#f4f7f8;padding:6px 10px;text-align:center;font-size:14px;color:#0b2b2b;border-bottom:1px solid #e6e6e6}
+    /* Header */
+    header{background:var(--green);color:#fff;padding:14px 10px;position:sticky;top:0;z-index:50;border-bottom:4px solid rgba(0,0,0,0.06)}
+    .container{max-width:var(--max-width);margin:0 auto;padding:0 16px}
+    .header-inner{display:flex;align-items:center;gap:12px}
+    .logo{height:46px;display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;letter-spacing:1px}
+    .logo .brand{background:#fff;padding:6px 10px;border-radius:6px;color:var(--green);font-weight:900}
+    .spacer{flex:1}
+    .icon-btn{width:40px;height:40px;border-radius:6px;background:rgba(255,255,255,0.12);display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff}
+    /* Main player */
+    .hero{background:linear-gradient(0deg, rgba(0,0,0,0.35), rgba(0,0,0,0.15));padding:22px 0 40px 0}
+    .player-wrap{max-width:var(--max-width);margin:0 auto;padding:8px;display:flex;gap:20px;align-items:flex-start}
+    .video-card{flex:2;background:#000;border-radius:12px;overflow:hidden;box-shadow:0 8px 26px rgba(2,2,2,0.3)}
+    .video-card iframe{width:100%;height:60vh;border:0;display:block}
+    /* Right column - small widgets */
+    .right-col{width:320px;flex:0 0 320px;display:flex;flex-direction:column;gap:14px}
+    .live-badge{background:linear-gradient(90deg,#ff5b5b,#ff8a5b);padding:8px 12px;border-radius:8px;color:#fff;font-weight:700;display:inline-block;margin:8px}
+    .widget{background:#fff;border-radius:12px;padding:12px;box-shadow:0 6px 14px rgba(2,2,2,0.08)}
+    .prog-grid{display:flex;gap:18px;overflow:auto;padding:18px 0}
+    .prog-card{background:linear-gradient(180deg,#fff,#fafafa);min-width:180px;border-radius:10px;overflow:hidden;box-shadow:0 6px 12px rgba(2,2,2,0.06)}
+    .prog-card .thumb{height:220px;background:linear-gradient(135deg,#ffb199,#ff5b8a);display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff;font-size:18px}
+    .prog-card .meta{padding:10px;font-size:13px;text-align:center}
+    .prog-card .meta .title{font-weight:800;color:#0b6b4b;margin-bottom:6px}
+    .prog-card .meta .time{font-weight:700;color:#0b6b4b}
+    /* Content list */
+    .content{max-width:var(--max-width);margin:22px auto;padding:0 16px;display:grid;grid-template-columns:1fr 1fr;gap:26px}
+    .article{display:flex;gap:14px;align-items:flex-start}
+    .article .art-thumb{width:240px;height:140px;border-radius:10px;flex-shrink:0;background:#ddd;overflow:hidden}
+    .article .art-body{}
+    .category{color:var(--green);font-weight:700;margin-bottom:6px}
+    .art-title{font-size:20px;font-weight:900;margin:0 0 8px 0}
+    .art-meta{color:var(--muted);font-size:13px}
+    /* Footer */
+    footer{background:var(--green);color:#00321f;padding:30px 0;margin-top:30px;border-top:4px solid rgba(0,0,0,0.06)}
+    .footer-inner{max-width:var(--max-width);margin:0 auto;padding:0 16px;display:flex;flex-direction:column;align-items:center;gap:12px}
+    .socials{display:flex;gap:8px}
+    .socials a{background:#00321f;color:#fff;padding:8px 10px;border-radius:6px;text-decoration:none}
+    .copyright{font-size:12px;color:#00321f;margin-top:8px}
+    /* responsive */
+    @media (max-width:980px){
+      .player-wrap{flex-direction:column}
+      .right-col{width:100%;flex:0 0 auto}
+      .content{grid-template-columns:1fr}
+      .article .art-thumb{width:160px;height:100px}
+      .video-card iframe{height:40vh}
+    }
+  </style>
+</head>
+<body>
+  <div class="mini-bar">Transmisión en vivo ▶️</div>
+  <header>
+    <div class="container header-inner">
+      <div class="logo"><div class="brand">TRIVU</div></div>
+      <div class="spacer"></div>
+      <div class="icon-btn" title="Menú">☰</div>
+    </div>
+  </header>
+
+  <section class="hero" aria-label="Seccion principal">
+    <div class="player-wrap container">
+      <div class="video-card" id="playerCard">
+        <!-- REEMPLAZA TU_CHANNEL_ID por el ID de tu canal de YouTube -->
+        <iframe id="liveFrame" src="https://www.youtube.com/embed/live_stream?channel=TU_CHANNEL_ID&autoplay=1&mute=1" 
+                allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="Transmisión en vivo"></iframe>
+      </div>
+
+      <aside class="right-col">
+        <div class="widget">
+          <div class="live-badge">EN VIVO</div>
+          <div style="font-weight:800">Mi Canal - Noticias</div>
+          <div style="color:var(--muted);font-size:14px;margin-top:8px">Hoy: programación especial</div>
+        </div>
+        <div class="widget">
+          <div style="font-weight:800;margin-bottom:8px">Próximos programas</div>
+          <div class="prog-grid" role="list">
+            <div class="prog-card" role="listitem">
+              <div class="thumb">ALTAVOZ</div>
+              <div class="meta"><div class="title">Altavoz Noticias</div><div class="time">Lun a Vie · 7:00 A.M.</div></div>
+            </div>
+            <div class="prog-card" role="listitem">
+              <div class="thumb" style="background:linear-gradient(135deg,#ffcf7a,#ff6b6b)">CHIMI CHURRI</div>
+              <div class="meta"><div class="title">Chimi Churri</div><div class="time">Lun a Vie · 4:00 P.M.</div></div>
+            </div>
+            <div class="prog-card" role="listitem">
+              <div class="thumb" style="background:linear-gradient(135deg,#94e2a9,#0bb49f)">RELACIÓN ABIERTA</div>
+              <div class="meta"><div class="title">Relación Abierta</div><div class="time">Lun a Vie · 7:00 P.M.</div></div>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <main class="container">
+    <section style="text-align:center;margin-top:18px">
+      <h2 style="margin:0;font-size:20px;color:#0b6b4b">PROGRAMACIÓN EXCLUSIVA DE LA TRIVU</h2>
+      <p style="color:#666;margin-top:6px">Disfruta de lo mejor desde cualquier dispositivo</p>
+    </section>
+
+    <section class="prog-grid" aria-label="Programación" style="padding-top:20px">
+      <div class="prog-card">
+        <div class="thumb">ALTAVOZ NOTICIAS</div>
+        <div class="meta"><div class="title">Altavoz Noticias</div><div class="time">Lunes a Viernes · 7:00 A.M.</div></div>
+      </div>
+      <div class="prog-card">
+        <div class="thumb" style="background:linear-gradient(135deg,#ffb199,#ff5b8a)">CHIMI CHURRI</div>
+        <div class="meta"><div class="title">Chimi Churri</div><div class="time">Lunes a Viernes · 4:00 P.M.</div></div>
+      </div>
+      <div class="prog-card">
+        <div class="thumb" style="background:linear-gradient(135deg,#7bdfff,#5b8aff)">RELACIÓN ABIERTA</div>
+        <div class="meta"><div class="title">Relación Abierta</div><div class="time">Lunes a Viernes · 7:00 P.M.</div></div>
+      </div>
+      <div class="prog-card">
+        <div class="thumb" style="background:linear-gradient(135deg,#ffd79a,#ff9a9a)">LA INTERNA</div>
+        <div class="meta"><div class="title">La Interna</div><div class="time">Lunes a Viernes · 9:00 P.M.</div></div>
+      </div>
+      <div class="prog-card">
+        <div class="thumb" style="background:linear-gradient(135deg,#ff9ad1,#ff6b9a)">LA TELEFERIA</div>
+        <div class="meta"><div class="title">La Teleferia</div><div class="time">Lunes · 2:30 P.M.</div></div>
+      </div>
+    </section>
+
+    <section class="content" aria-label="Noticias recientes">
+      <article class="article">
+        <div class="art-thumb" style="background-image:url('https://via.placeholder.com/640x360');background-size:cover"></div>
+        <div class="art-body">
+          <div class="category">Política</div>
+          <h3 class="art-title">Política peruana y series: cuando el Congreso parece Netflix</h3>
+          <div class="art-meta">Diego Acosta · 2025-07-09</div>
+        </div>
+      </article>
+
+      <article class="article">
+        <div class="art-thumb" style="background-image:url('https://via.placeholder.com/640x360/ff7f7f/fff');background-size:cover"></div>
+        <div class="art-body">
+          <div class="category">Cultura y Sociedad</div>
+          <h3 class="art-title">Reggaetón, ceviche y TikTok: ¿esto es la nueva identidad peruana?</h3>
+          <div class="art-meta">Diego Acosta · 2025-07-09</div>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div style="font-weight:900;font-size:22px;color:#fff">TRIVU</div>
+      <div class="socials">
+        <a href="#" aria-label="tiktok">TikTok</a>
+        <a href="#" aria-label="instagram">Instagram</a>
+        <a href="#" aria-label="facebook">Facebook</a>
+        <a href="#" aria-label="youtube">YouTube</a>
+      </div>
+      <div class="copyright">Términos · Políticas de Privacidad · © 2025 MI CANAL</div>
+    </div>
+  </footer>
+
+  <script>
+    // tiny helper: if user wants to swap to a specific video instead of channel live, replace iframe src dynamically
+    function setChannelId(id){
+      const iframe = document.getElementById('liveFrame');
+      iframe.src = 'https://www.youtube.com/embed/live_stream?channel=' + id + '&autoplay=1&mute=1';
+    }
+    // Example: setChannelId('UCxxxxx');
+  </script>
+</body>
+</html>
